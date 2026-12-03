@@ -8,6 +8,7 @@
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = (c) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(c / 100);
+  const track = (e) => { try { fetch('/.netlify/functions/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ e }), keepalive: true }); } catch (_) {} };
   const readCart = () => { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } };
   const product = (h) => CAT.products.find((p) => p.handle === h);
   const lines = () => readCart().filter((l) => product(l.handle));
@@ -108,6 +109,7 @@
     showError('');
     if (!validate()) return;
     saveForm();
+    track('pay');
     $('#pay-btn').disabled = true;
     let wd;
     try {
@@ -156,6 +158,7 @@
     renderState();
     restoreForm();
     if (!renderSummary()) return;
+    track('checkout');
     $('#country').addEventListener('change', renderState);
     $('#co-form').addEventListener('input', (e) => e.target.closest('.f')?.classList.remove('bad'));
     $('#co-form').addEventListener('submit', (e) => { e.preventDefault(); if (card) run((d) => card.tokenize(d)); });

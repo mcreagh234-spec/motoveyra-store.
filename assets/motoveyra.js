@@ -2,6 +2,8 @@
   'use strict';
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const money=n=>n.toFixed(2).replace('.',',')+' €';
+  const track=e=>{try{fetch('/.netlify/functions/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({e}),keepalive:true});}catch(_){}};
+  track('view');
   const PROD_IMG='images/helmet-1.jpg', PROD_NAME='MotoVeyra Pro';
   const CART_KEY='mv_cart_v1';
 
@@ -98,7 +100,7 @@
       units, variant:units[0].id, variantLabel:units[0].label,
       name:t.dataset.name, sub: sizeTxt+extraTxt,
       price:orderTotal(), img: PROD_IMG});
-    write(c); openCart(); toast('In den Warenkorb 🏍️');
+    write(c); openCart(); toast('In den Warenkorb 🏍️'); track('atc');
   }
   $('#atcMain').onclick=addToCart;
   $('#atcSticky').onclick=addToCart;

@@ -30,5 +30,6 @@
   const o = q.get('order'), r = q.get('receipt');
   if (o) { document.getElementById('ordnum').textContent = o; document.getElementById('ordbox').hidden = false; }
   if (r) { const a = document.getElementById('receipt'); a.href = r; a.hidden = false; }
+  if (o) { try { fetch('/.netlify/functions/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ e: 'purchase' }), keepalive: true }); } catch (_) {} }
 </script>
 </body></html>
