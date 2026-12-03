@@ -29,7 +29,7 @@ a{color:inherit}
 #cartBubble{position:absolute;top:-4px;right:-6px;background:var(--brand);color:#111;font-size:.68rem;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
 
 /* gallery */
-.gallery{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:16px;box-shadow:0 10px 30px rgba(13,17,23,.06)}
+.gallery{position:relative;overflow:hidden;margin:0 -18px}
 .g-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .g-track::-webkit-scrollbar{display:none}
 .g-slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1/1;background:#1a1f28}
