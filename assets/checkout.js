@@ -132,49 +132,6 @@
 
   const loadScript = (src) => new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.append(s); });
 
-  // Digital wallets (Apple Pay / Google Pay) — same charge flow, settles in USD.
-  const walletPaymentRequest = () => payments.paymentRequest({
-    countryCode: 'US', currencyCode: 'USD',
-    total: { amount: (totalCents / 100).toFixed(2), label: 'Moto Veyra' },
-  });
-
-  async function walletPay(wallet) {
-    if (busy) return;
-    showError('');
-    if (!validate()) return; // physical product — shipping address required
-    saveForm();
-    let wd;
-    try {
-      const result = await wallet.tokenize();
-      if (result?.status === 'Cancel') return; // buyer closed the sheet
-      if (result?.status !== 'OK' || !result.token) throw new Error('Zahlung konnte nicht autorisiert werden. Bitte versuche es erneut.');
-      busy = true; $('.co-overlay').hidden = false;
-      wd = setTimeout(() => { busy = false; $('.co-overlay').hidden = true; showError('Das dauert länger als erwartet — bitte überprüfe deine Verbindung und versuche es erneut.'); }, 30000);
-      await charge(result.token);
-      clearTimeout(wd);
-    } catch (e) {
-      clearTimeout(wd);
-      busy = false; $('.co-overlay').hidden = true;
-      showError(e.message || 'Zahlung fehlgeschlagen. Bitte versuche es erneut.');
-    }
-  }
-
-  async function initWallets() {
-    const box = $('#co-express'); if (!box) return;
-    try { // Google Pay — Chrome/Android and others
-      const gp = await payments.googlePay(walletPaymentRequest());
-      await gp.attach('#google-pay-button', { buttonSizeMode: 'fill', buttonColor: 'black', buttonType: 'long' });
-      $('#google-pay-button').hidden = false; box.hidden = false;
-      $('#google-pay-button').addEventListener('click', () => walletPay(gp));
-    } catch (e) { /* Google Pay not available on this device/browser */ }
-    try { // Apple Pay — Safari on Apple devices; needs the domain registered in Square
-      const ap = await payments.applePay(walletPaymentRequest());
-      const btn = $('#apple-pay-button');
-      btn.hidden = false; box.hidden = false;
-      btn.addEventListener('click', () => walletPay(ap));
-    } catch (e) { /* Apple Pay not available (non-Safari or domain not registered) */ }
-  }
-
   async function initSquare() {
     try {
       const r = await fetch('/.netlify/functions/pay', { cache: 'no-store' });
@@ -186,7 +143,6 @@
       $('#card-container').innerHTML = '';
       await card.attach('#card-container');
       $('#pay-btn').disabled = false;
-      await initWallets();
     } catch (e) {
       console.error(e);
       $('#card-container').innerHTML = '<div class="co-card-ph"><span>Kartennummer</span><span>MM/JJ</span><span>CVV</span><span>PLZ</span></div><p class="co-loading">Das sichere Kartenformular wird hier geladen, sobald Square verbunden ist.</p>';
