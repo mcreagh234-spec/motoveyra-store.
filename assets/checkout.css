@@ -1,13 +1,15 @@
 :root{--cream:#f3f5f9;--panel:#fff;--band:#f3f5f9;--line:#e3e7ef;--ink:#0d1117;--muted:#5c6673;--brand:#F26A1B;--brand-dark:#d2550a;--plum:#0b0e14;--pink-tint:#fff4ec;--font:'Archivo',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;max-width:100%;overflow-x:hidden}
 body{font-family:var(--font)}
 [hidden]{display:none!important}
 /* Moto Veyra checkout — relies on :root vars from pawrincess.css */
 .co-body{background:var(--cream)}
-.co-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:12px 18px;background:var(--plum);color:#fff}
-.co-head .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.35rem;letter-spacing:.04em;color:#fff;text-decoration:none}
+.co-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:12px 18px;background:var(--panel);color:var(--ink);border-bottom:1px solid var(--line)}
+.co-head .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.35rem;letter-spacing:.04em;color:var(--ink);text-decoration:none}
 .co-head .brand img{width:30px;height:30px;border-radius:50%}
 .co-head .brand .v{color:var(--brand)}
-.co-back{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:#fff;display:flex;padding:4px}
+.co-back{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--ink);display:flex;padding:4px}
 .co-back svg{width:22px;height:22px}
 .co-wrap{display:grid;grid-template-columns:1fr;max-width:1040px;margin:0 auto}
 .co-main{padding:22px 20px 60px;order:2}
