@@ -1,0 +1,91 @@
+{
+  "store": {
+    "name": "Moto Veyra",
+    "currency": "USD",
+    "support_email": "support@motoveyra.store",
+    "shipping_options": [
+      {
+        "id": "standard",
+        "label": "Kostenloser Versand",
+        "eta": "4–6 Werktage",
+        "price_cents": 0
+      }
+    ]
+  },
+  "products": [
+    {
+      "handle": "motoveyra-pro",
+      "title": "MotoVeyra Pro",
+      "image": "images/helmet-1.jpg",
+      "variants": [
+        {
+          "id": "S",
+          "label": "S",
+          "image": "images/helmet-1.jpg"
+        },
+        {
+          "id": "M",
+          "label": "M",
+          "image": "images/helmet-1.jpg"
+        },
+        {
+          "id": "L",
+          "label": "L",
+          "image": "images/helmet-1.jpg"
+        },
+        {
+          "id": "XL",
+          "label": "XL",
+          "image": "images/helmet-1.jpg"
+        },
+        {
+          "id": "XXL",
+          "label": "XXL",
+          "image": "images/helmet-1.jpg"
+        }
+      ],
+      "bundles": {
+        "tiers": [
+          {
+            "id": "1",
+            "title": "1 Helm",
+            "qty": 1,
+            "price_cents": 9900,
+            "compare_cents": 19999
+          },
+          {
+            "id": "2",
+            "title": "2 Helme",
+            "qty": 2,
+            "price_cents": 17800,
+            "compare_cents": 39998
+          },
+          {
+            "id": "3",
+            "title": "3 Helme",
+            "qty": 3,
+            "price_cents": 24900,
+            "compare_cents": 59997
+          }
+        ],
+        "addons": [
+          {
+            "id": "priority",
+            "title": "Vorrangige Bearbeitung",
+            "price_cents": 499
+          },
+          {
+            "id": "shipping_protection",
+            "title": "Versandschutz",
+            "price_cents": 399
+          },
+          {
+            "id": "surprise_box",
+            "title": "Überraschungsbox für Fahrer",
+            "price_cents": 1499
+          }
+        ]
+      }
+    }
+  ]
+}

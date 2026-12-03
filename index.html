@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MotoVeyra Pro — Der smarte Motorradhelm</title>
+<meta name="description" content="MotoVeyra Pro: Navigation, Rückfahrwarnung, Nachtmodus und Freunde-Pins — alles im Visier. Kostenloser Versand, 30 Tage Geld-zurück-Garantie.">
+<meta property="og:title" content="MotoVeyra Pro — Der smarte Motorradhelm">
+<meta property="og:description" content="Navigation, Rückfahrwarnung, Nachtmodus und mehr — direkt im Visier.">
+<meta property="og:image" content="images/helmet-1.jpg">
+<link rel="icon" href="images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/motoveyra.css">
+<script src="assets/motoveyra.js" defer></script>
+</head>
+<body>
+
+<div class="announce">BLACK FRIDAY: <b>50% RABATT</b> + KOSTENLOSER VERSAND</div>
+<div class="cd-bar">ANGEBOT ENDET IN <span id="cd"></span></div>
+
+<header class="hdr">
+  <div class="brand"><img src="images/logo.png" alt="Moto Veyra"><span class="wm">Moto<span class="v">Veyra</span></span></div>
+  <button class="cart-btn" id="cartBtn" aria-label="Warenkorb">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    <span id="cartBubble" hidden>0</span>
+  </button>
+</header>
+
+<main class="wrap">
+
+  <!-- gallery -->
+  <div class="gallery">
+    <div class="g-track" id="gTrack">
+      <div class="g-slide"><img src="images/helmet-1.jpg" alt="MotoVeyra Pro Helm"></div>
+      <div class="g-slide"><img src="images/helmet-2.jpg" alt="MotoVeyra Pro von vorne und hinten"></div>
+      <div class="g-slide"><img src="images/feat-2.jpg" alt="Rückfahrwarnung im Visier"></div>
+      <div class="g-slide"><img src="images/feat-6.jpg" alt="Live-Anzeige im Visier"></div>
+    </div>
+    <button class="g-arr g-prev" id="gPrev" aria-label="Zurück">‹</button>
+    <button class="g-arr g-next" id="gNext" aria-label="Weiter">›</button>
+    <div class="g-dots" id="gDots"></div>
+  </div>
+
+  <div class="rating"><span class="stars">★★★★★</span> <b>4,7/5</b> — 2.000+ Fahrer-Bewertungen</div>
+
+  <h1 class="ptitle">MotoVeyra Pro<br>Smart-Helm</h1>
+  <div class="chips">
+    <span class="chip c-amber">🧭 Live-Navigation</span>
+    <span class="chip c-green">🚨 Rückfahrwarnung</span>
+  </div>
+
+  <div class="hr"></div>
+
+  <div class="price-row">
+    <span class="price">$99.00</span>
+    <span class="compare">$199.99</span>
+    <span class="badge">🏷️ 50% RABATT</span>
+  </div>
+  <p class="cur-note">Zahlung erfolgt in US-Dollar.</p>
+
+  <div class="feat-mini">
+    <div class="fm"><span class="ic">🧭</span>Schritt-für-Schritt-Navigation</div>
+    <div class="fm"><span class="ic">⚠️</span>Warnung vor Fahrzeugen hinter dir</div>
+    <div class="fm"><span class="ic">🌙</span>Nachtmodus</div>
+    <div class="fm"><span class="ic">📍</span>Freunde-Pins</div>
+    <div class="fm"><span class="ic">📷</span>Integrierte Kamera</div>
+    <div class="fm"><span class="ic">📊</span>Live-Anzeige</div>
+  </div>
+
+  <!-- bundles -->
+  <div class="step-h">1. Wähle dein Paket</div>
+  <div id="tiers">
+    <div class="tier sel" data-tier="1" data-price="99.00" data-compare="199.99" data-name="MotoVeyra Pro – 1 Helm">
+      <div class="tier-main">
+        <span class="radio"></span>
+        <div class="tinfo"><div class="tname">1 Helm <span class="save">SPARE $100</span></div><div class="tsub">Kostenloser internationaler Versand</div></div>
+        <div class="tprice"><div class="tp">$99.00</div><div class="tc">$199.99</div></div>
+      </div>
+      <div class="vsel">
+        <div class="vrow"><span class="vseat">Helm 1</span><select class="vSelect"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
+      </div>
+    </div>
+
+    <div class="tier" data-tier="2" data-price="178.00" data-compare="399.98" data-name="MotoVeyra Pro – 2 Helme">
+      <span class="ribbon">AM BELIEBTESTEN</span>
+      <div class="tier-main">
+        <span class="radio"></span>
+        <div class="tinfo"><div class="tname">2 Helme <span class="save">SPARE $222</span></div><div class="tsub">Einer für dich, einer für deinen Freund · $89/Helm</div></div>
+        <div class="tprice"><div class="tp">$178.00</div><div class="tc">$399.98</div></div>
+      </div>
+      <div class="vsel">
+        <div class="vrow"><span class="vseat">Helm 1</span><select class="vSelect"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
+        <div class="vrow"><span class="vseat">Helm 2</span><select class="vSelect"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
+      </div>
+    </div>
+
+    <div class="tier" data-tier="3" data-price="249.00" data-compare="599.97" data-name="MotoVeyra Pro – 3 Helme">
+      <span class="ribbon best">BESTER WERT</span>
+      <div class="tier-main">
+        <span class="radio"></span>
+        <div class="tinfo"><div class="tname">3 Helme <span class="save">SPARE $351</span></div><div class="tsub">Ideal für Gruppen & Geschenke · $83/Helm</div></div>
+        <div class="tprice"><div class="tp">$249.00</div><div class="tc">$599.97</div></div>
+      </div>
+      <div class="vsel">
+        <div class="vrow"><span class="vseat">Helm 1</span><select class="vSelect"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
+        <div class="vrow"><span class="vseat">Helm 2</span><select class="vSelect"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
+        <div class="vrow"><span class="vseat">Helm 3</span><select class="vSelect"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note green"><span>🚚</span><div><span class="nt">Kostenloser Versand nach Deutschland</span><br><small>Weltweiter Versand · in 4–6 Tagen bei dir</small></div></div>
+  <div class="note blue"><span>🛡️</span><div><span class="nt">ECE 22.06 zertifiziert</span><br><small>Gleicher Standard wie in Europa verkaufte AGV-, Shark- und HJC-Helme</small></div></div>
+
+  <button class="buy" id="atcMain">IN DEN WARENKORB · $99.00</button>
+
+  <div class="pay-icons">
+    <img src="images/pay/visa.svg" alt="Visa"><img src="images/pay/master.svg" alt="Mastercard"><img src="images/pay/american_express.svg" alt="Amex"><img src="images/pay/apple_pay.svg" alt="Apple Pay"><img src="images/pay/google_pay.svg" alt="Google Pay"><img src="images/pay/discover.svg" alt="Discover"><img src="images/pay/diners_club.svg" alt="Diners"><img src="images/pay/cashapppay.svg" alt="Cash App Pay">
+  </div>
+
+  <div class="guar">
+    <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 11 4.6-2.4 8-6 8-11V5Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+    <div><h3>30 Tage Geld-zurück-Garantie</h3><p>Du hast 30 Tage Zeit, den Helm zurückzugeben und dein Geld zu erhalten. Ohne Wenn und Aber.</p></div>
+  </div>
+
+  <!-- box contents -->
+  <div class="box">
+    <div class="bh"><h3>Lieferumfang</h3><span class="free">🎁 GRATIS</span></div>
+    <div class="gift"><span class="gi">🎒</span><span class="gn">Gepolsterte Helmtasche</span><span class="gp"><span class="was">$9.00</span><span class="now">$0.00</span></span></div>
+    <div class="gift"><span class="gi">🧽</span><span class="gn">Mikrofaser-Visiertuch</span><span class="gp"><span class="was">$2.00</span><span class="now">$0.00</span></span></div>
+    <div class="gift"><span class="gi">📦</span><span class="gn">Geschenkfertige Box</span><span class="gp"><span class="was">$3.00</span><span class="now">$0.00</span></span></div>
+  </div>
+
+  <!-- order bumps -->
+  <div class="bumps-h">✨ Zu deiner Bestellung hinzufügen</div>
+  <div class="addon" data-addon="4.99" data-aid="priority">
+    <span class="chk"></span><span class="ai">⚡</span>
+    <div class="an"><b>Vorrangige Bearbeitung <span class="tag">BELIEBT</span></b><small>Deine Bestellung wird ohne Warteschlange zuerst gepackt und verschickt.</small></div>
+    <span class="ap">$4.99</span>
+  </div>
+  <div class="addon" data-addon="3.99" data-aid="shipping_protection">
+    <span class="chk"></span><span class="ai">📦</span>
+    <div class="an"><b>Versandschutz</b><small>Deckt Verlust, Diebstahl oder Schaden beim Versand ab — sofortiger Ersatz.</small></div>
+    <span class="ap">$3.99</span>
+  </div>
+  <div class="addon" data-addon="14.99" data-aid="surprise_box">
+    <span class="chk"></span><span class="ai">🎁</span>
+    <div class="an"><b>Überraschungsbox für Fahrer</b><small>Eine exklusive Überraschungsbox, die mit deiner Bestellung verschickt wird.</small></div>
+    <span class="ap">$14.99</span>
+  </div>
+
+</main>
+
+<div class="marquee">TÄGLICHE FAHRTEN <span>◆</span> WOCHENENDTOUREN <span>◆</span> GRUPPENAUSFAHRTEN <span>◆</span> PENDELN <span>◆</span> TÄGLICHE FAHRTEN <span>◆</span> WOCHENENDTOUREN <span>◆</span></div>
+
+<!-- why riders love it -->
+<section class="why">
+  <div class="wrap">
+    <div class="kicker">Warum Fahrer MotoVeyra lieben</div>
+    <h2>Augen auf der Straße.</h2>
+    <p class="lede">Alles, was du brauchst, direkt in deinem Visier.</p>
+    <div class="why-card"><span class="num">1</span><div><h3>Nie wieder nach unten schauen</h3><p>Tempo, Tankfüllung und Navigation erscheinen im Visier — dein Blick bleibt auf der Straße.</p></div></div>
+    <div class="why-card"><span class="num">2</span><div><h3>Wisse, was hinter dir ist</h3><p>Nähert sich ein Fahrzeug von hinten, erscheint eine rote Warnung im Visier.</p></div></div>
+    <div class="why-card"><span class="num">3</span><div><h3>Nachts mehr sehen</h3><p>Der Nachtmodus hellt Fahrbahnmarkierungen auf und zeigt dir auf dunklen Straßen, was vor dir liegt.</p></div></div>
+    <div class="why-card"><span class="num">4</span><div><h3>Gemeinsam fahren</h3><p>Freunde-Pins zeigen, wo deine Mitfahrer sind — bei Gruppenausfahrten verliert niemand den Anschluss.</p></div></div>
+  </div>
+</section>
+
+<!-- feature grid -->
+<section class="sec">
+  <div class="wrap">
+    <div class="kicker">Alle sechs in jedem Helm</div>
+    <h2>6 Funktionen. 1 Helm.</h2>
+    <p class="lede">Das siehst du durch dein Visier.</p>
+    <div class="fg">
+      <div class="fcard"><img src="images/feat-1.jpg" alt=""><div class="fb"><div class="fn">FUNKTION 1</div><div class="ft">Schritt-für-Schritt-Navigation</div><div class="fd">Pfeile und dein nächster Abzweig erscheinen direkt auf der Straße vor dir.</div></div></div>
+      <div class="fcard"><img src="images/feat-2.jpg" alt=""><div class="fb"><div class="fn">FUNKTION 2</div><div class="ft">Warnung von hinten</div><div class="fd">Nähert sich ein Fahrzeug von hinten, erscheint eine rote Warnung.</div></div></div>
+      <div class="fcard"><img src="images/feat-3.jpg" alt=""><div class="fb"><div class="fn">FUNKTION 3</div><div class="ft">Nachtmodus</div><div class="fd">Hellt auf dunklen Straßen die Fahrbahnmarkierungen und den Weg vor dir auf.</div></div></div>
+      <div class="fcard"><img src="images/feat-4.jpg" alt=""><div class="fb"><div class="fn">FUNKTION 4</div><div class="ft">Freunde-Pins</div><div class="fd">Sieh bei Gruppenfahrten, wo deine Freunde gerade sind.</div></div></div>
+      <div class="fcard"><img src="images/feat-5.jpg" alt=""><div class="fb"><div class="fn">FUNKTION 5</div><div class="ft">Integrierte Kamera</div><div class="fd">Nimmt die Strecke vor dir während der Fahrt auf.</div></div></div>
+      <div class="fcard"><img src="images/feat-6.jpg" alt=""><div class="fb"><div class="fn">FUNKTION 6</div><div class="ft">Live-Anzeige</div><div class="fd">Tempo und Tankfüllung immer im Blick — kein Blick nach unten nötig.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- how it works -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Direkt aus der Box</div>
+    <h2>So funktioniert's</h2>
+    <div class="how-img"><img src="images/helmet-2.jpg" alt="MotoVeyra Pro von vorne und hinten"></div>
+    <div class="how-step"><div class="hn">01</div><h3>Laden & koppeln</h3><p>Per USB-C-Kabel aufladen und mit deinem Handy koppeln.</p></div>
+    <div class="how-step"><div class="hn">02</div><h3>Aufsetzen</h3><p>Wie jeden anderen Integralhelm aufsetzen.</p></div>
+    <div class="how-step"><div class="hn">03</div><h3>Tippen & losfahren</h3><p>Seitentaste antippen — das Display erscheint in deinem Visier.</p></div>
+  </div>
+</section>
+
+<!-- final cta -->
+<div class="wrap">
+  <div class="finalcta">
+    <div class="kicker">Für jede Fahrt</div>
+    <h2>Diese Saison smarter fahren.</h2>
+    <p>Navigation, Rückfahrwarnung, Nachtmodus und Freunde-Pins — alles im Visier. Kostenloser Versand.</p>
+    <button class="buy" onclick="document.getElementById('tiers').scrollIntoView({behavior:'smooth'})">ICH WILL DEN MOTOVEYRA PRO</button>
+    <div class="tl"><span>🚚 <b>Kostenloser</b> Versand</span><span>🔒 Sichere Zahlung</span><span>🎁 Geschenkfertige Box</span></div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="wrap">
+    <div class="kicker center">Fragen & Antworten</div>
+    <h2 style="text-align:center;text-transform:uppercase;font-size:2rem;margin:8px 0 6px">Fragen & Antworten</h2>
+    <p class="faq-mail">Was du vor der Bestellung wissen solltest. <a href="mailto:support@motoveyra.store">support@motoveyra.store</a></p>
+    <div class="acc"><div class="acc-q">Welche Funktionen hat der MotoVeyra Pro? <span class="pm">+</span></div><div class="acc-a"><p>Schritt-für-Schritt-Navigation, Warnung vor Fahrzeugen hinter dir, Nachtmodus, Freunde-Pins, eine integrierte Kamera und eine Live-Anzeige für Tempo und Tankfüllung — alles im Visier.</p></div></div>
+    <div class="acc"><div class="acc-q">Ist die Nutzung im Straßenverkehr erlaubt? <span class="pm">+</span></div><div class="acc-a"><p>Head-up-Displays sind in vielen Ländern erlaubt, die Regeln unterscheiden sich jedoch. Bitte prüfe die Vorschriften an deinem Wohnort. Der Helm selbst ist nach ECE 22.06 zertifiziert.</p></div></div>
+    <div class="acc"><div class="acc-q">Welche Größe soll ich wählen? <span class="pm">+</span></div><div class="acc-a"><p>Miss deinen Kopfumfang auf Höhe der Stirn. Liegst du zwischen zwei Größen, wähle die kleinere. Verfügbar in S bis XXL.</p></div></div>
+    <div class="acc"><div class="acc-q">Blockiert das Display die Sicht? <span class="pm">+</span></div><div class="acc-a"><p>Nein. Die Anzeige ist ein transparentes Overlay am Rand des Visiers und lenkt nicht von der Straße ab.</p></div></div>
+    <div class="acc"><div class="acc-q">Wie benutze ich ihn? <span class="pm">+</span></div><div class="acc-a"><p>Per USB-C aufladen, mit dem Handy koppeln, aufsetzen und die Seitentaste antippen — fertig.</p></div></div>
+    <div class="acc"><div class="acc-q">Ist er ein gutes Geschenk? <span class="pm">+</span></div><div class="acc-a"><p>Ja. Jeder Helm kommt in einer geschenkfertigen Box, inklusive Tasche und Visiertuch.</p></div></div>
+    <div class="acc"><div class="acc-q">Wie läuft der Versand? <span class="pm">+</span></div><div class="acc-a"><p>Kostenloser Versand mit Lieferung in 4–6 Werktagen. Du erhältst eine Sendungsverfolgung per E-Mail, sobald dein Paket unterwegs ist.</p></div></div>
+    <div class="acc"><div class="acc-q">Was, wenn es ein Problem gibt? <span class="pm">+</span></div><div class="acc-a"><p>Es gilt eine 30-tägige Geld-zurück-Garantie. Schreib uns einfach an support@motoveyra.store und wir kümmern uns darum.</p></div></div>
+  </div>
+</section>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="brand">Moto<span class="v">Veyra</span></div>
+    <p>Smarte Sicht. Smarte Navigation. · <a href="mailto:support@motoveyra.store">support@motoveyra.store</a></p>
+    <p><a href="policies.html">Versand, Rückgabe & Datenschutz</a></p>
+  </div>
+</footer>
+
+<!-- sticky bar -->
+<div class="sticky" id="sticky">
+  <div class="sp"><span class="pc" id="stickyPrice">$99.00</span><span class="cc">$199.99</span></div>
+  <button class="buy" id="atcSticky">IN DEN WARENKORB · $99.00</button>
+</div>
+
+<!-- cart drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <div class="dh"><span>Dein Warenkorb</span><button id="cartClose" aria-label="Schließen">×</button></div>
+  <div id="cartBody"></div>
+  <div class="dfoot">
+    <div class="row"><span>Zwischensumme</span><span id="cartTotal">$0.00</span></div>
+    <button class="co" id="checkoutBtn">Zur Kasse</button>
+    <button class="ks" id="keepShopping">Weiter einkaufen</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+<button class="to-top" id="toTop" aria-label="Nach oben">↑</button>
+
+<script>
+// reveal sticky bar after hero scrolled past
+addEventListener('scroll',()=>{document.getElementById('sticky').classList.toggle('show',scrollY>700);});
+</script>
+</body></html>
