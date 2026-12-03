@@ -113,5 +113,18 @@
   window.addEventListener('scroll',()=>{$('#toTop').style.display=window.scrollY>600?'flex':'none';});
   $('#toTop').style.display='none';
 
+  /* ---------- review carousel ---------- */
+  (function(){
+    const rt=$('#rvTrack'); if(!rt) return;
+    const rs=$$('.rv-slide',rt), rd=$$('#rvDots button');
+    const step=()=>rs[0]?rs[0].offsetWidth:rt.clientWidth;
+    const cur=()=>Math.round(rt.scrollLeft/step());
+    const go=i=>{i=Math.max(0,Math.min(rs.length-1,i));rt.scrollTo({left:i*step(),behavior:'smooth'});};
+    const p=$('#rvPrev'),n=$('#rvNext');
+    if(p)p.onclick=()=>go(cur()-1); if(n)n.onclick=()=>go(cur()+1);
+    rd.forEach((d,i)=>d.onclick=()=>go(i));
+    rt.addEventListener('scroll',()=>{const c=cur();rd.forEach((d,i)=>d.classList.toggle('on',i===c));},{passive:true});
+  })();
+
   render(); bubble();
 })();
