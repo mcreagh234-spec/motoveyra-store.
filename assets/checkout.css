@@ -28,6 +28,7 @@ body{font-family:var(--font)}
 .f.bad input,.f.bad select{border-color:#d05a6e}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.row3.no-state{grid-template-columns:1fr 1fr}
 
 /* shipping */
 .co-ships{display:flex;flex-direction:column;gap:10px}

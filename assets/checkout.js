@@ -27,9 +27,14 @@
   const US_STATES = 'AL,AK,AZ,AR,CA,CO,CT,DE,DC,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY,PR'.split(',');
   function renderState() {
     const c = $('#country').value, w = $('#state-wrap'), prev = $('#state')?.value || '';
-    if (c === 'US') w.innerHTML = `<select id="state" name="state" autocomplete="address-level1" required><option value="">State</option>${US_STATES.map((s) => `<option ${s === prev ? 'selected' : ''}>${s}</option>`).join('')}</select><label for="state">State</label>`;
-    else w.innerHTML = `<input id="state" name="state" autocomplete="address-level1" placeholder=" " value="${esc(prev)}" ${c === 'CA' || c === 'AU' ? 'required' : ''}><label for="state">${c === 'GB' ? 'County (optional)' : 'State / Province'}</label>`;
-    const zl = $('label[for="zip"]'); if (zl) zl.textContent = c === 'US' ? 'ZIP code' : 'Postal code';
+    const row = w.closest('.row3');
+    const needsState = (c === 'US' || c === 'CA' || c === 'AU' || c === 'GB');
+    if (c === 'US') w.innerHTML = `<select id="state" name="state" autocomplete="address-level1" required><option value="">Bundesstaat</option>${US_STATES.map((s) => `<option ${s === prev ? 'selected' : ''}>${s}</option>`).join('')}</select><label for="state">Bundesstaat</label>`;
+    else if (needsState) w.innerHTML = `<input id="state" name="state" autocomplete="address-level1" placeholder=" " value="${esc(prev)}" ${c === 'CA' || c === 'AU' ? 'required' : ''}><label for="state">${c === 'GB' ? 'County (optional)' : 'Region'}</label>`;
+    else w.innerHTML = '';
+    w.hidden = !needsState;
+    if (row) row.classList.toggle('no-state', !needsState);
+    const zl = $('label[for="zip"]'); if (zl) zl.textContent = c === 'US' ? 'ZIP' : 'PLZ';
   }
 
   function renderSummary() {
@@ -50,14 +55,14 @@
     const fee = opt.price_cents || 0;
     totalCents = sub + fee;
     $('.co-ships').innerHTML = opts.map((o) => `<label class="co-ship ${o.id === shipId ? 'on' : ''}"><input type="radio" name="ship" value="${esc(o.id)}" ${o.id === shipId ? 'checked' : ''}><span class="rdo"></span>
-      <span class="co-ship-name"><b>${esc(o.label)}</b><small>${esc(o.eta)}</small></span><b class="co-ship-price">${o.price_cents ? money(o.price_cents) : 'FREE'}</b></label>`).join('');
+      <span class="co-ship-name"><b>${esc(o.label)}</b><small>${esc(o.eta)}</small></span><b class="co-ship-price">${o.price_cents ? money(o.price_cents) : 'GRATIS'}</b></label>`).join('');
     $$('.co-ships input').forEach((r) => (r.onchange = () => { shipId = r.value; renderSummary(); }));
     $('.co-sub-v').textContent = money(sub);
-    $('.co-ship-v').textContent = fee ? money(fee) : 'FREE';
-    $('.co-ship-lbl').textContent = fee ? `Shipping · ${opt.label}` : 'Shipping';
+    $('.co-ship-v').textContent = fee ? money(fee) : 'GRATIS';
+    $('.co-ship-lbl').textContent = fee ? `Versand · ${opt.label}` : 'Versand';
     $('.co-total').textContent = money(totalCents);
     $('.co-total-sm').textContent = money(totalCents);
-    $('#pay-btn').textContent = `Pay now · ${money(totalCents)}`;
+    $('#pay-btn').textContent = `Jetzt bezahlen · ${money(totalCents)}`;
     return true;
   }
 
@@ -73,7 +78,7 @@
       if (el.type === 'email') el.value = el.value.replace(/\s+/g, '');
       if (!el.value.trim() || (el.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()))) {
         el.closest('.f')?.classList.add('bad'); el.focus();
-        showError(el.type === 'email' ? 'Enter a valid email address.' : 'Please fill in all required delivery details.');
+        showError(el.type === 'email' ? 'Bitte gib eine gültige E-Mail-Adresse ein.' : 'Bitte fülle alle erforderlichen Lieferangaben aus.');
         return false;
       }
     }
@@ -84,7 +89,7 @@
     try {
       const c = JSON.parse(localStorage.getItem(FORM_KEY)); if (!c) return;
       for (const k of ['email', 'phone', 'firstName', 'lastName']) if (c[k] && $('#' + k)) $('#' + k).value = c[k];
-      if (c.address) { $('#country').value = c.address.country || 'US'; renderState(); for (const k of ['line1', 'line2', 'city', 'state', 'zip']) if (c.address[k] && $('#' + k)) $('#' + k).value = c.address[k]; }
+      if (c.address) { $('#country').value = c.address.country || 'DE'; renderState(); for (const k of ['line1', 'line2', 'city', 'state', 'zip']) if (c.address[k] && $('#' + k)) $('#' + k).value = c.address[k]; }
     } catch {}
   }
 
@@ -93,7 +98,7 @@
     const res = await fetch('/.netlify/functions/pay', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ items, customer: customer(), sourceId, shippingId: shipId, expectedTotal: totalCents }) });
     const j = await res.json().catch(() => ({}));
-    if (!res.ok || !j.ok) throw new Error(j.error || 'Payment failed. Please try again.');
+    if (!res.ok || !j.ok) throw new Error(j.error || 'Zahlung fehlgeschlagen. Bitte versuche es erneut.');
     try { localStorage.removeItem(CART_KEY); } catch {}
     location.href = `thank-you.html?order=${encodeURIComponent(j.orderNumber)}${j.receiptUrl ? `&receipt=${encodeURIComponent(j.receiptUrl)}` : ''}`;
   }
@@ -112,16 +117,16 @@
         billingContact: { givenName: c.firstName, familyName: c.lastName, email: c.email, phone: c.phone || undefined,
           addressLines: [c.address.line1, c.address.line2].filter(Boolean), city: c.address.city, state: c.address.state, postalCode: c.address.zip, countryCode: c.address.country },
       });
-      if (result?.status !== 'OK' || !result.token) throw new Error(result?.errors?.[0]?.message ? `Please check your card details: ${result.errors[0].message}` : 'Please check your card details.');
+      if (result?.status !== 'OK' || !result.token) throw new Error(result?.errors?.[0]?.message ? `Bitte überprüfe deine Kartendaten: ${result.errors[0].message}` : 'Bitte überprüfe deine Kartendaten.');
       // Only now — a real payment token exists — show the processing overlay and hit the server.
       busy = true; $('.co-overlay').hidden = false;
-      wd = setTimeout(() => { busy = false; $('.co-overlay').hidden = true; $('#pay-btn').disabled = false; showError('This is taking longer than expected — please check your connection and try again.'); }, 30000);
+      wd = setTimeout(() => { busy = false; $('.co-overlay').hidden = true; $('#pay-btn').disabled = false; showError('Das dauert länger als erwartet — bitte überprüfe deine Verbindung und versuche es erneut.'); }, 30000);
       await charge(result.token);
       clearTimeout(wd);
     } catch (e) {
       clearTimeout(wd);
       busy = false; $('.co-overlay').hidden = true; $('#pay-btn').disabled = false;
-      showError(e.message || 'Payment failed. Please try again.');
+      showError(e.message || 'Zahlung fehlgeschlagen. Bitte versuche es erneut.');
     }
   }
 
@@ -140,14 +145,14 @@
       $('#pay-btn').disabled = false;
     } catch (e) {
       console.error(e);
-      $('#card-container').innerHTML = '<div class="co-card-ph"><span>Card number</span><span>MM / YY</span><span>CVV</span><span>ZIP</span></div><p class="co-loading">The secure card form loads here once Square is connected.</p>';
+      $('#card-container').innerHTML = '<div class="co-card-ph"><span>Kartennummer</span><span>MM/JJ</span><span>CVV</span><span>PLZ</span></div><p class="co-loading">Das sichere Kartenformular wird hier geladen, sobald Square verbunden ist.</p>';
       return;
     }
   }
 
   async function boot() {
     try { CAT = await (await fetch('data/catalog.json', { cache: 'no-cache' })).json(); }
-    catch { showError('Store data failed to load. Please refresh.'); return; }
+    catch { showError('Shop-Daten konnten nicht geladen werden. Bitte aktualisiere die Seite.'); return; }
     renderState();
     restoreForm();
     if (!renderSummary()) return;
