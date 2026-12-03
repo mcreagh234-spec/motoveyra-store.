@@ -1,7 +1,7 @@
 (function(){
   'use strict';
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-  const money=n=>'$'+n.toFixed(2);
+  const money=n=>n.toFixed(2).replace('.',',')+' €';
   const PROD_IMG='images/helmet-1.jpg', PROD_NAME='MotoVeyra Pro';
   const CART_KEY='mv_cart_v1';
 
