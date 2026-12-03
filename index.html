@@ -19,11 +19,26 @@
 <div class="cd-bar">ANGEBOT ENDET IN <span id="cd"></span></div>
 
 <header class="hdr">
-  <div class="brand"><img src="images/logo.png" alt="Moto Veyra"><span class="wm">Moto<span class="v">Veyra</span></span></div>
-  <button class="cart-btn" id="cartBtn" aria-label="Warenkorb">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-    <span id="cartBubble" hidden>0</span>
-  </button>
+  <div class="hwrap">
+    <div class="h-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Menü" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Hauptmenü">
+        <a href="index.html">Startseite</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="policies.html">Richtlinien</a>
+        <a href="policies.html#shipping">Versand</a>
+        <a href="policies.html#returns">Rückgabe</a>
+        <a href="mailto:support@motoveyra.store">Kontakt</a>
+      </nav>
+    </div>
+    <div class="brand"><img src="images/logo.png" alt="Moto Veyra"><span class="wm">Moto<span class="v">Veyra</span></span></div>
+    <button class="cart-btn" id="cartBtn" aria-label="Warenkorb">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span id="cartBubble" hidden>0</span>
+    </button>
+  </div>
 </header>
 
 <main class="wrap">

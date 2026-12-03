@@ -89,6 +89,9 @@ body{font-family:var(--font)}
 .spin{width:38px;height:38px;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;display:inline-block;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .co-empty{text-align:center;padding:80px 20px}
+.co-foot{max-width:1040px;margin:0 auto;padding:22px 20px 34px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;border-top:1px solid var(--line)}
+.co-foot a{color:var(--muted);font-size:.85rem;text-decoration:none}
+.co-foot a:hover{color:var(--ink);text-decoration:underline}
 
 /* mobile: collapse the summary so the form is first, no scrolling to line it up */
 @media(max-width:860px){

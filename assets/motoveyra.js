@@ -103,6 +103,12 @@
   $('#atcMain').onclick=addToCart;
   $('#atcSticky').onclick=addToCart;
   $('#cartBtn').onclick=openCart;
+  const mBtn=$('#menuBtn'), navEl=$('#nav');
+  if(mBtn&&navEl){
+    mBtn.onclick=e=>{e.stopPropagation();const o=navEl.classList.toggle('open');mBtn.setAttribute('aria-expanded',o);};
+    navEl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navEl.classList.remove('open');mBtn.setAttribute('aria-expanded','false');}));
+    document.addEventListener('click',e=>{if(navEl.classList.contains('open')&&!navEl.contains(e.target)&&e.target!==mBtn){navEl.classList.remove('open');mBtn.setAttribute('aria-expanded','false');}});
+  }
   $('#cartClose').onclick=closeCart;
   $('#keepShopping').onclick=closeCart;
   $('#scrim').onclick=closeCart;
