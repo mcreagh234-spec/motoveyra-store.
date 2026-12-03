@@ -3,9 +3,12 @@ body{font-family:var(--font)}
 [hidden]{display:none!important}
 /* Moto Veyra checkout — relies on :root vars from pawrincess.css */
 .co-body{background:var(--cream)}
-.co-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:20}
-.co-logo img{display:block}
-.co-back{color:var(--ink)}
+.co-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:12px 18px;background:var(--plum);color:#fff}
+.co-head .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.35rem;letter-spacing:.04em;color:#fff;text-decoration:none}
+.co-head .brand img{width:30px;height:30px;border-radius:50%}
+.co-head .brand .v{color:var(--brand)}
+.co-back{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:#fff;display:flex;padding:4px}
+.co-back svg{width:22px;height:22px}
 .co-wrap{display:grid;grid-template-columns:1fr;max-width:1040px;margin:0 auto}
 .co-main{padding:22px 20px 60px;order:2}
 .co-side{order:1;background:var(--band);padding:22px 20px;border-bottom:1px solid var(--line)}
@@ -84,6 +87,16 @@ body{font-family:var(--font)}
 @keyframes sp{to{transform:rotate(360deg)}}
 .co-empty{text-align:center;padding:80px 20px}
 
+/* mobile: collapse the summary so the form is first, no scrolling to line it up */
+@media(max-width:860px){
+  .co-sum-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 20px;background:var(--band);border-bottom:1px solid var(--line);font-family:inherit;cursor:pointer;border-top:0;border-left:0;border-right:0}
+  .co-sum-toggle>span{display:flex;align-items:center;gap:7px;color:var(--brand);font-weight:600;font-size:.95rem}
+  .co-sum-toggle svg{width:17px;height:17px;transition:transform .2s}
+  .co-sum-toggle b{color:var(--ink);font-size:1.15rem;font-weight:800}
+  body.sum-open .co-sum-toggle svg{transform:rotate(180deg)}
+  .co-side{display:none}
+  body.sum-open .co-side{display:block}
+}
 @media(min-width:861px){
   .co-wrap{grid-template-columns:1.2fr 1fr;gap:0}
   .co-main{order:1;padding:40px}
