@@ -1,0 +1,57 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kontakt — Moto Veyra</title><link rel="icon" href="images/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/motoveyra.css">
+<style>
+  .kwrap{max-width:620px;margin:0 auto;padding:24px 18px 60px}
+  .kform label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px;color:var(--ink)}
+  .kform input,.kform textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:13px 14px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+  .kform input:focus,.kform textarea:focus{outline:none;border-color:var(--brand)}
+  .kform textarea{resize:vertical;min-height:130px}
+  .krow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:480px){.krow{grid-template-columns:1fr}}
+  .kform .buy{margin-top:18px}
+  .kmuted{color:var(--muted);font-size:.82rem;margin-top:12px}
+  .kerr{color:#c0392b;font-weight:600;font-size:.88rem;margin-top:10px}
+  .ksent{background:#eafaf0;border:1.5px solid #bfe8cf;color:#1b7a43;border-radius:12px;padding:18px 20px;font-weight:600}
+</style></head>
+<body>
+<div class="announce">🏍️ MOTO <b>VEYRA</b></div>
+<div class="kwrap">
+  <p><a href="index.html" style="color:var(--brand);font-weight:700">← Zurück zum Shop</a></p>
+  <h1 style="font-size:2rem;margin:4px 0 6px">Kontakt</h1>
+  <p class="kmuted" style="font-size:.95rem">Fragen zu deiner Bestellung oder zum MotoVeyra Pro? Schreib uns — wir antworten in der Regel innerhalb von 24 Stunden.</p>
+
+  <form name="kontakt" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="kform" class="kform" action="/kontakt.html?ok=1">
+    <input type="hidden" name="form-name" value="kontakt">
+    <p hidden><label>Bitte nicht ausfüllen: <input name="bot-field"></label></p>
+    <div class="krow">
+      <div><label for="vorname">Vorname</label><input id="vorname" name="vorname" autocomplete="given-name" required></div>
+      <div><label for="nachname">Nachname</label><input id="nachname" name="nachname" autocomplete="family-name" required></div>
+    </div>
+    <label for="email">E-Mail</label><input id="email" name="email" type="email" autocomplete="email" required>
+    <label for="nachricht">Nachricht</label><textarea id="nachricht" name="nachricht" required></textarea>
+    <button type="submit" class="buy">Nachricht senden</button>
+    <p class="kerr" id="kerr" hidden></p>
+    <p class="kmuted">Mit dem Absenden stimmst du zu, dass wir deine Angaben zur Bearbeitung deiner Anfrage verwenden. Mehr dazu in unserer <a href="policies.html#privacy" style="color:var(--brand)">Datenschutzerklärung</a>.</p>
+  </form>
+
+  <div id="ksent" class="ksent" hidden>✅ Danke! Deine Nachricht ist bei uns eingegangen. Wir melden uns per E-Mail bei dir.</div>
+
+  <p class="kmuted" style="margin-top:22px">Lieber direkt per E-Mail? <a href="mailto:support@motoveyra.store" style="color:var(--brand)">support@motoveyra.store</a></p>
+</div>
+<script>
+(function(){
+  var f=document.getElementById('kform'), sent=document.getElementById('ksent'), err=document.getElementById('kerr');
+  function showSent(){ f.hidden=true; sent.hidden=false; window.scrollTo({top:0,behavior:'smooth'}); }
+  if(new URLSearchParams(location.search).get('ok')==='1'){ showSent(); }
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault(); err.hidden=true;
+    var body=new URLSearchParams(new FormData(f)).toString();
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+      .then(function(r){ if(!r.ok) throw 0; showSent(); })
+      .catch(function(){ err.textContent='Senden fehlgeschlagen. Bitte versuche es erneut oder schreib an support@motoveyra.store.'; err.hidden=false; });
+  });
+})();
+</script>
+</body></html>
