@@ -51,21 +51,21 @@
             "title": "1 Helm",
             "qty": 1,
             "price_cents": 9900,
-            "compare_cents": 19999
+            "compare_cents": 15199
           },
           {
             "id": "2",
             "title": "2 Helme",
             "qty": 2,
             "price_cents": 17800,
-            "compare_cents": 39998
+            "compare_cents": 30398
           },
           {
             "id": "3",
             "title": "3 Helme",
             "qty": 3,
             "price_cents": 24900,
-            "compare_cents": 59997
+            "compare_cents": 45597
           }
         ],
         "addons": [
