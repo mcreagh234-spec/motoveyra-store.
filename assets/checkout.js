@@ -134,12 +134,24 @@
 
   const loadScript = (src) => new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.append(s); });
 
+  // Kick off the two slow steps immediately, in parallel: the config function
+  // (Netlify cold start) and the Square SDK download. Don't wait for the catalog
+  // or DOM events — start them the moment this script runs.
+  const cfgPromise = (async () => {
+    const r = await fetch('/.netlify/functions/pay', { cache: 'no-store' });
+    const j = await r.json();
+    if (!r.ok || !j.applicationId) throw new Error(j.error || 'config');
+    return j;
+  })();
+  cfgPromise.catch(() => {}); // initSquare awaits the real promise; this just silences early-rejection noise
+  const sdkPromise = loadScript('https://web.squarecdn.com/v1/square.js'); // production (confirmed)
+  sdkPromise.catch(() => {});
+
   async function initSquare() {
     try {
-      const r = await fetch('/.netlify/functions/pay', { cache: 'no-store' });
-      CFG = await r.json();
-      if (!r.ok || !CFG.applicationId) throw new Error(CFG.error || 'config');
-      await loadScript(CFG.env === 'production' ? 'https://web.squarecdn.com/v1/square.js' : 'https://sandbox.web.squarecdn.com/v1/square.js');
+      CFG = await cfgPromise;
+      if (CFG.env === 'production') await sdkPromise;
+      else await loadScript('https://sandbox.web.squarecdn.com/v1/square.js');
       payments = window.Square.payments(CFG.applicationId, CFG.locationId);
       card = await payments.card({ style: { '.input-container': { borderColor: '#f1d5e0', borderRadius: '10px' }, '.input-container.is-focus': { borderColor: '#C21E56' }, 'input': { fontSize: '16px' } } });
       $('#card-container').innerHTML = '';
@@ -153,6 +165,7 @@
   }
 
   async function boot() {
+    initSquare(); // build the secure card form right away, in parallel with everything below
     try { CAT = await (await fetch('data/catalog.json', { cache: 'no-cache' })).json(); }
     catch { showError('Shop-Daten konnten nicht geladen werden. Bitte aktualisiere die Seite.'); return; }
     renderState();
@@ -164,7 +177,6 @@
     $('#co-form').addEventListener('submit', (e) => { e.preventDefault(); if (card) run((d) => card.tokenize(d)); });
     const t = $('.co-sum-toggle');
     t.addEventListener('click', () => { const open = document.body.classList.toggle('sum-open'); t.setAttribute('aria-expanded', open); });
-    initSquare();
   }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', boot) : boot();
 })();

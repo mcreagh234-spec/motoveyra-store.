@@ -275,7 +275,9 @@ a{color:inherit}
   .ptitle{font-size:2rem}
   .price-row .price{font-size:2.1rem}
   .fg{grid-template-columns:1fr 1fr}
-  .feat-mini{grid-template-columns:1fr}
+  .feat-mini{grid-template-columns:1fr 1fr;gap:12px 12px;margin:16px 0}
+  .fm{gap:9px;font-size:.82rem;line-height:1.15}
+  .fm .ic{flex:0 0 42px;width:42px;height:42px;font-size:1.15rem}
   .sec h2{font-size:1.6rem}
 }
 
