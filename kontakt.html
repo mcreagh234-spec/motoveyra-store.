@@ -38,7 +38,7 @@
 
   <div id="ksent" class="ksent" hidden>✅ Danke! Deine Nachricht ist bei uns eingegangen. Wir melden uns per E-Mail bei dir.</div>
 
-  <p class="kmuted" style="margin-top:22px">Lieber direkt per E-Mail? <a href="mailto:support@motoveyra.store" style="color:var(--brand)">support@motoveyra.store</a></p>
+  <p class="kmuted" style="margin-top:22px">Lieber direkt per E-Mail? <a href="mailto:support@motoveyra.de" style="color:var(--brand)">support@motoveyra.de</a></p>
 </div>
 <script>
 (function(){
@@ -50,7 +50,7 @@
     var body=new URLSearchParams(new FormData(f)).toString();
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
       .then(function(r){ if(!r.ok) throw 0; showSent(); })
-      .catch(function(){ err.textContent='Senden fehlgeschlagen. Bitte versuche es erneut oder schreib an support@motoveyra.store.'; err.hidden=false; });
+      .catch(function(){ err.textContent='Senden fehlgeschlagen. Bitte versuche es erneut oder schreib an support@motoveyra.de.'; err.hidden=false; });
   });
 })();
 </script>
