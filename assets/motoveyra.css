@@ -179,6 +179,11 @@ a{color:inherit}
 .fcard .fn{color:var(--brand);font-weight:800;font-size:.72rem;letter-spacing:.08em}
 .fcard .ft{font-weight:800;font-size:1rem;margin:3px 0 5px}
 .fcard .fd{color:var(--muted);font-size:.86rem}
+.specs{display:grid;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.spec{display:grid;grid-template-columns:40% 1fr;gap:12px;padding:13px 16px;border-top:1px solid var(--line);font-size:.92rem}
+.spec:first-child{border-top:0}
+.spec .sk{color:var(--muted);font-weight:600}
+.spec .sv{color:var(--ink);font-weight:600}
 
 /* how it works */
 .how-img{border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:16px 0}
