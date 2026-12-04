@@ -17,10 +17,13 @@ export default async (req) => {
   const taxRate = 1900;              // 19% German VAT, in Klarna units (percent * 100)
   const taxAmount = amount - Math.round((amount * 10000) / (10000 + taxRate));
 
-  // US accounts use the North America base; ?region=eu tries the European base as a fallback.
-  const base = url.searchParams.get('region') === 'eu'
-    ? 'https://api.playground.klarna.com'
-    : 'https://api-na.playground.klarna.com';
+  // Live by default (?env=test uses Playground). US accounts use the North America
+  // base; ?region=eu tries the European base as a fallback.
+  const live = url.searchParams.get('env') !== 'test';
+  const eu = url.searchParams.get('region') === 'eu';
+  const base = eu
+    ? (live ? 'https://api.klarna.com' : 'https://api.playground.klarna.com')
+    : (live ? 'https://api-na.klarna.com' : 'https://api-na.playground.klarna.com');
 
   const payload = {
     purchase_country: 'DE',
