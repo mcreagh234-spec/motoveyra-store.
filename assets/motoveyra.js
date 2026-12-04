@@ -2,7 +2,17 @@
   'use strict';
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const money=n=>n.toFixed(2).replace('.',',')+' €';
-  const hit=e=>{try{fetch('/.netlify/functions/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({e}),keepalive:true});}catch(_){}};
+  try{const q=new URLSearchParams(location.search);if(q.get('owner')==='1')localStorage.setItem('mv_owner','1');if(q.get('owner')==='0')localStorage.removeItem('mv_owner');}catch(_){}
+  const hit=e=>{try{
+    if(localStorage.getItem('mv_owner')==='1')return;
+    const today=new Date().toISOString().slice(0,10);
+    let seen={};try{seen=JSON.parse(localStorage.getItem('mv_seen')||'{}');}catch(_){}
+    if(seen.d!==today)seen={d:today,e:[]};
+    if(seen.e.includes(e))return;
+    seen.e.push(e);localStorage.setItem('mv_seen',JSON.stringify(seen));
+    let v=localStorage.getItem('mv_vid');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('mv_vid',v);}
+    fetch('/.netlify/functions/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({e,v}),keepalive:true});
+  }catch(_){}};
   hit('view');
   const PROD_IMG='images/helmet-1.jpg', PROD_NAME='MotoVeyra Pro';
   const CART_KEY='mv_cart_v1';

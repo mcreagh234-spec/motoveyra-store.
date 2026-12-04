@@ -8,6 +8,8 @@ const EVENTS = ['view', 'atc', 'checkout', 'pay', 'purchase'];
 
 export default async (req) => {
   if (req.method !== 'POST') return new Response('', { status: 405 });
+  const ua = (req.headers.get('user-agent') || '').toLowerCase();
+  if (/bot|crawl|spider|slurp|facebookexternalhit|bytespider|headless|phantom|puppeteer|playwright|python-requests|curl|wget|axios|go-http|preview|scan|lighthouse|pingdom|uptimerobot|monitor/.test(ua)) return new Response('', { status: 204 });
   let body = {};
   try { body = await req.json(); } catch {}
   const e = String(body.e || '');

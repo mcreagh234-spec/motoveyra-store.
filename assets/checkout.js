@@ -8,7 +8,17 @@
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = (c) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(c / 100);
-  const track = (e) => { try { fetch('/.netlify/functions/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ e }), keepalive: true }); } catch (_) {} };
+  try{const q=new URLSearchParams(location.search);if(q.get('owner')==='1')localStorage.setItem('mv_owner','1');if(q.get('owner')==='0')localStorage.removeItem('mv_owner');}catch(_){}
+  const track = (e) => { try {
+    if(localStorage.getItem('mv_owner')==='1')return;
+    const today=new Date().toISOString().slice(0,10);
+    let seen={};try{seen=JSON.parse(localStorage.getItem('mv_seen')||'{}');}catch(_){}
+    if(seen.d!==today)seen={d:today,e:[]};
+    if(seen.e.includes(e))return;
+    seen.e.push(e);localStorage.setItem('mv_seen',JSON.stringify(seen));
+    let v=localStorage.getItem('mv_vid');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('mv_vid',v);}
+    fetch('/.netlify/functions/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({e,v}),keepalive:true});
+  } catch (_) {} };
   const readCart = () => { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } };
   const product = (h) => CAT.products.find((p) => p.handle === h);
   const lines = () => readCart().filter((l) => product(l.handle));
@@ -171,7 +181,7 @@
     renderState();
     restoreForm();
     if (!renderSummary()) return;
-    track('checkout');
+    $('#co-form').addEventListener('focusin', () => track('checkout'), { once: true });
     $('#country').addEventListener('change', renderState);
     $('#co-form').addEventListener('input', (e) => e.target.closest('.f')?.classList.remove('bad'));
     $('#co-form').addEventListener('submit', (e) => { e.preventDefault(); if (card) run((d) => card.tokenize(d)); });
