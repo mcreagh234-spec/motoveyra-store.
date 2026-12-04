@@ -1,5 +1,5 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Funnel — Moto Veyra</title><meta name="robots" content="noindex,nofollow">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MotoVeyra — Funnel</title><meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="images/favicon.svg">
 <style>
   :root{--brand:#F26A1B;--dark:#0b0e14;--dark2:#121722;--line:#232b3a;--muted:#9aa4b2;--ink:#fff;--font:'Archivo',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -20,9 +20,9 @@
   .card .rate{color:var(--brand);font-size:.85rem;font-weight:700;margin-top:2px}
   .funnel{background:var(--dark2);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
   .frow{display:flex;align-items:center;gap:12px;margin:8px 0}
-  .frow .fname{width:150px;color:var(--muted);font-size:.9rem;flex:none}
+  .frow .fname{width:130px;color:var(--muted);font-size:.9rem;flex:none}
   .bar{height:26px;background:var(--brand);border-radius:6px;min-width:2px;display:flex;align-items:center;padding:0 8px;color:#111;font-weight:800;font-size:.85rem}
-  .frow .pct{color:var(--muted);font-size:.82rem;flex:none;width:92px}
+  .frow .pct{color:var(--muted);font-size:.82rem;flex:none;width:120px}
   table{width:100%;border-collapse:collapse;font-size:.85rem}
   th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
   th:first-child,td:first-child{text-align:left}
@@ -35,15 +35,15 @@
   <div class="top">
     <div>
       <h1>Moto<span class="v">Veyra</span> · Funnel</h1>
-      <p class="sub">Anonyme Zähler — keine Cookies, keine persönlichen Daten.</p>
+      <p class="sub">Anonymous counts — no cookies, no personal data.</p>
     </div>
     <a class="back" href="index.html">← Shop</a>
   </div>
 
   <div id="gate" class="gate" hidden>
-    <b>Dashboard-Schlüssel</b>
+    <b>Dashboard key</b>
     <input id="keyin" type="password" placeholder="DASH_KEY" autocomplete="off">
-    <button id="go">Öffnen</button>
+    <button id="go">Open</button>
     <div class="err" id="gerr"></div>
   </div>
 
@@ -51,10 +51,10 @@
     <div class="cards" id="cards"></div>
     <div class="funnel" id="funnel"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <b>Pro Tag</b><button class="reload" id="reload">Aktualisieren</button>
+      <b>By day</b><button class="reload" id="reload">Refresh</button>
     </div>
-    <table id="tbl"><thead><tr><th>Tag</th><th>Aufrufe</th><th>Warenkorb</th><th>Kasse</th><th>Zahlung</th><th>Käufe</th></tr></thead><tbody></tbody></table>
-    <p class="muted" style="font-size:.78rem;margin-top:14px">Aufrufe = Produktseiten-Aufrufe · Warenkorb = „In den Warenkorb“ · Kasse = Kassenseite erreicht · Zahlung = „Jetzt bezahlen“ geklickt · Käufe = abgeschlossen. Zähler sind näherungsweise.</p>
+    <table id="tbl"><thead><tr><th>Day</th><th>Views</th><th>Add to cart</th><th>Checkout</th><th>Payment</th><th>Purchases</th></tr></thead><tbody></tbody></table>
+    <p class="muted" style="font-size:.78rem;margin-top:14px">Views = product-page views · Add to cart = "Add to cart" clicks · Checkout = reached the checkout page · Payment = "Pay now" clicked · Purchases = completed orders. Counts are approximate.</p>
   </div>
 </div>
 <script>
@@ -62,28 +62,27 @@
   var $=function(s){return document.querySelector(s);};
   var LS='mv_dash_key';
   function pct(a,b){ if(!b) return '—'; return (100*a/b).toFixed(1)+'%'; }
-  function esc(s){return String(s);}
   function render(d){
     var t=d.totals;
     $('#cards').innerHTML=[
-      ['Aufrufe',t.view,''],
-      ['Warenkorb',t.atc,pct(t.atc,t.view)+' der Aufrufe'],
-      ['Kasse erreicht',t.checkout,pct(t.checkout,t.view)+' der Aufrufe'],
-      ['Käufe',t.purchase,pct(t.purchase,t.view)+' Gesamt-CVR']
-    ].map(function(c){return '<div class="card"><div class="lbl">'+c[0]+'</div><div class="big">'+c[1].toLocaleString('de-DE')+'</div>'+(c[2]?'<div class="rate">'+c[2]+'</div>':'')+'</div>';}).join('');
-    var steps=[['Aufrufe',t.view],['Warenkorb',t.atc],['Kasse',t.checkout],['Zahlung',t.pay],['Käufe',t.purchase]];
+      ['Views',t.view,''],
+      ['Add to cart',t.atc,pct(t.atc,t.view)+' of views'],
+      ['Checkout reached',t.checkout,pct(t.checkout,t.view)+' of views'],
+      ['Purchases',t.purchase,pct(t.purchase,t.view)+' overall CVR']
+    ].map(function(c){return '<div class="card"><div class="lbl">'+c[0]+'</div><div class="big">'+c[1].toLocaleString('en-US')+'</div>'+(c[2]?'<div class="rate">'+c[2]+'</div>':'')+'</div>';}).join('');
+    var steps=[['Views',t.view],['Add to cart',t.atc],['Checkout',t.checkout],['Payment',t.pay],['Purchases',t.purchase]];
     var max=t.view||1;
-    $('#funnel').innerHTML='<b>Trichter (Zeitraum gesamt)</b>'+steps.map(function(s,i){
+    $('#funnel').innerHTML='<b>Funnel (total for period)</b>'+steps.map(function(s,i){
       var w=Math.max(2,100*s[1]/max);
-      var rate=i===0?'':pct(s[1],steps[i-1][1])+' vom Schritt davor';
-      return '<div class="frow"><span class="fname">'+s[0]+'</span><div class="bar" style="width:'+w+'%">'+s[1].toLocaleString('de-DE')+'</div><span class="pct">'+rate+'</span></div>';
+      var rate=i===0?'':pct(s[1],steps[i-1][1])+' of previous step';
+      return '<div class="frow"><span class="fname">'+s[0]+'</span><div class="bar" style="width:'+w+'%">'+s[1].toLocaleString('en-US')+'</div><span class="pct">'+rate+'</span></div>';
     }).join('');
     var rows=d.days.map(function(r){return '<tr><td>'+r.day+'</td><td>'+r.view+'</td><td>'+r.atc+'</td><td>'+r.checkout+'</td><td>'+r.pay+'</td><td>'+r.purchase+'</td></tr>';}).join('');
     $('#tbl tbody').innerHTML=rows;
   }
   function load(key){
     return fetch('/.netlify/functions/stats?key='+encodeURIComponent(key)+'&days=14',{cache:'no-store'})
-      .then(function(r){ if(r.status===401) throw new Error('Falscher Schlüssel.'); if(!r.ok) throw new Error('Fehler beim Laden.'); return r.json(); });
+      .then(function(r){ if(r.status===401) throw new Error('Wrong key.'); if(!r.ok) throw new Error('Could not load data.'); return r.json(); });
   }
   function open(key){
     load(key).then(function(d){
