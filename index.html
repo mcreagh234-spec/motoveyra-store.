@@ -88,6 +88,7 @@
 
   <!-- bundles -->
   <div class="step-h">1. Wähle dein Paket</div>
+  <button type="button" class="size-link" id="sizeGuideBtn">📏 Nicht sicher, welche Größe? Größentabelle öffnen</button>
   <div id="tiers">
     <div class="tier sel" data-tier="1" data-price="199.00" data-compare="299.00" data-name="MotoVeyra Pro – 1 Helm">
       <div class="tier-main">
@@ -368,8 +369,42 @@
 <div class="toast" id="toast"></div>
 <button class="to-top" id="toTop" aria-label="Nach oben">↑</button>
 
+<div class="sg-overlay" id="sizeGuide" role="dialog" aria-modal="true" aria-labelledby="sgTitle">
+  <div class="sg-modal">
+    <button class="sg-close" id="sgClose" aria-label="Schließen">×</button>
+    <h2 id="sgTitle">Finde deine Größe in 1 Minute</h2>
+    <ol class="sg-steps">
+      <li>Lege ein flexibles Maßband um deinen Kopf – etwa 2 cm (eine Fingerbreite) über den Augenbrauen und direkt über den Ohren.</li>
+      <li>Kein Maßband zur Hand? Nimm eine Schnur oder ein Ladekabel, markiere die Stelle und miss sie mit einem Lineal nach.</li>
+      <li>Finde dein Maß in der Tabelle. Du kennst deine Hutgröße? Die funktioniert auch.</li>
+    </ol>
+    <table class="sg-table">
+      <thead><tr><th>Größe</th><th>Kopf (cm)</th><th>Kopf (Zoll)</th><th>Hutgröße</th></tr></thead>
+      <tbody>
+        <tr><td>S</td><td>54–55</td><td>21,3–21,7</td><td>6¾–6⅞</td></tr>
+        <tr><td>M</td><td>56–57</td><td>22,0–22,4</td><td>7–7⅛</td></tr>
+        <tr><td>L</td><td>58–59</td><td>22,8–23,2</td><td>7¼–7⅜</td></tr>
+        <tr><td>XL</td><td>60–61</td><td>23,6–24,0</td><td>7½–7⅝</td></tr>
+        <tr><td>XXL</td><td>62–63</td><td>24,4–24,8</td><td>7¾–7⅞</td></tr>
+      </tbody>
+    </table>
+    <p class="sg-note"><b>Zwischen zwei Größen? Wähle die kleinere.</b> Rund jeder vierte Fahrer trägt die falsche Größe – meist eine zu große. Die Innenpolster geben mit der Zeit nach und werden etwas lockerer. Ein neuer Helm sollte deshalb überall fest sitzen: Die Wangen berühren die Polster und leichte Druckstellen legen sich nach ein paar Fahrten.</p>
+  </div>
+</div>
+
 <script>
 // reveal sticky bar after hero scrolled past
 addEventListener('scroll',()=>{document.getElementById('sticky').classList.toggle('show',scrollY>700);});
+// size-guide modal
+(function(){
+  var b=document.getElementById('sizeGuideBtn'), o=document.getElementById('sizeGuide'), c=document.getElementById('sgClose');
+  if(!b||!o)return;
+  var open=function(){o.classList.add('open');document.body.style.overflow='hidden';};
+  var close=function(){o.classList.remove('open');document.body.style.overflow='';};
+  b.addEventListener('click',open);
+  if(c)c.addEventListener('click',close);
+  o.addEventListener('click',function(e){if(e.target===o)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
 </script>
 </body></html>
